@@ -1,0 +1,113 @@
+{
+  "platform": "cognodb",
+  "instance_specs": {
+    "provider": "CognoDB Cloud free (c0)",
+    "vCPU": "0.5 burstable",
+    "RAM": "256 MB",
+    "disk": "1 GB",
+    "deployment": "managed cloud"
+  },
+  "dataset": {
+    "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+    "nodes": 7115,
+    "relationships": 103689
+  },
+  "load": {
+    "wall_clock_s": 106.695,
+    "nodes_per_s": 66.69,
+    "rels_per_s": 971.83,
+    "method": "neo4j-driver UNWIND CREATE batches of 2000; index before edges"
+  },
+  "traversals": {
+    "1_hop": {
+      "samples": 100,
+      "p50_ms": 1345.178,
+      "p95_ms": 1690.688,
+      "mean_ms": 1390.8,
+      "min_ms": 1267.245,
+      "max_ms": 1951.465
+    },
+    "2_hop": {
+      "samples": 100,
+      "p50_ms": 1304.894,
+      "p95_ms": 1475.36,
+      "mean_ms": 1330.127,
+      "min_ms": 1263.424,
+      "max_ms": 1806.524
+    },
+    "3_hop": {
+      "samples": 100,
+      "p50_ms": 1339.255,
+      "p95_ms": 1816.877,
+      "mean_ms": 1487.882,
+      "min_ms": 1254.043,
+      "max_ms": 5502.685
+    }
+  },
+  "lookups": {
+    "point_lookup": {
+      "samples": 100,
+      "p50_ms": 1308.807,
+      "p95_ms": 1548.795,
+      "mean_ms": 1359.018,
+      "min_ms": 1257.328,
+      "max_ms": 2925.961
+    },
+    "indexed_filtered_lookup": {
+      "samples": 100,
+      "p50_ms": 1324.753,
+      "p95_ms": 1617.19,
+      "mean_ms": 1366.014,
+      "min_ms": 1266.803,
+      "max_ms": 2619.317
+    },
+    "indexed_properties": [
+      "Person.id"
+    ]
+  },
+  "aggregations": {
+    "count_relationships": {
+      "samples": 100,
+      "p50_ms": 1330.125,
+      "p95_ms": 1791.664,
+      "mean_ms": 1421.232,
+      "min_ms": 1258.303,
+      "max_ms": 4951.787
+    }
+  },
+  "mixed": [
+    {
+      "concurrency": 1,
+      "duration_s": 31.319,
+      "reads": 17,
+      "writes": 4,
+      "errors": 0,
+      "qps": 0.67
+    },
+    {
+      "concurrency": 10,
+      "duration_s": 31.131,
+      "reads": 177,
+      "writes": 44,
+      "errors": 0,
+      "qps": 7.1
+    },
+    {
+      "concurrency": 40,
+      "duration_s": 31.294,
+      "reads": 718,
+      "writes": 182,
+      "errors": 0,
+      "qps": 28.76
+    }
+  ],
+  "footprint": {
+    "stored_nodes": 7345,
+    "stored_relationships": 103689,
+    "memory_usage": "not observable from client"
+  },
+  "caveats": [
+    "CognoDB is remote free tier — numbers include network latency.",
+    "Warm-up used; cold start not measured separately."
+  ]
+}

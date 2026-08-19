@@ -1,0 +1,54 @@
+# Roughly match CognoDB free tier: 0.5 CPU / 256MB (Neo4j needs more — see comment below)
+
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/benchmarkpass
+      NEO4J_server_memory_heap_initial__size: 384m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 64m
+    # Neo4j at 256m kept dying on load, so this one gets 768m
+    cpus: 0.50
+    mem_limit: 768m
+    volumes:
+      - neo4j_data:/data
+
+  memgraph:
+    image: memgraph/memgraph:2.21.0
+    ports:
+      - "7688:7687"
+    command: ["--memory-limit=256"]
+    cpus: 0.50
+    mem_limit: 256m
+    volumes:
+      - memgraph_data:/var/lib/memgraph
+
+  falkordb:
+    image: falkordb/falkordb:v4.8.0
+    ports:
+      - "6379:6379"
+    cpus: 0.50
+    mem_limit: 256m
+    volumes:
+      - falkordb_data:/data
+
+  arangodb:
+    image: arangodb:3.12.4
+    ports:
+      - "8529:8529"
+    environment:
+      ARANGO_ROOT_PASSWORD: benchmarkpass
+    cpus: 0.50
+    mem_limit: 256m
+    volumes:
+      - arangodb_data:/var/lib/arangodb3
+
+volumes:
+  neo4j_data:
+  memgraph_data:
+  falkordb_data:
+  arangodb_data:

@@ -1,0 +1,113 @@
+{
+  "platform": "arangodb",
+  "instance_specs": {
+    "provider": "ArangoDB 3.12 (Docker)",
+    "vCPU": "0.50 (docker limit)",
+    "RAM": "256 MB (docker limit)",
+    "disk": "local volume",
+    "deployment": "docker-compose"
+  },
+  "dataset": {
+    "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+    "nodes": 7115,
+    "relationships": 103689
+  },
+  "load": {
+    "wall_clock_s": 4.288,
+    "nodes_per_s": 1659.13,
+    "rels_per_s": 24179.05,
+    "method": "arangojs saveAll batches of 2000 + named graph"
+  },
+  "traversals": {
+    "1_hop": {
+      "samples": 100,
+      "p50_ms": 2.768,
+      "p95_ms": 3.891,
+      "mean_ms": 2.71,
+      "min_ms": 1.504,
+      "max_ms": 5.12
+    },
+    "2_hop": {
+      "samples": 100,
+      "p50_ms": 2.414,
+      "p95_ms": 5.032,
+      "mean_ms": 3.095,
+      "min_ms": 1.553,
+      "max_ms": 33.559
+    },
+    "3_hop": {
+      "samples": 100,
+      "p50_ms": 3.303,
+      "p95_ms": 164.295,
+      "mean_ms": 48.352,
+      "min_ms": 1.353,
+      "max_ms": 1567.186
+    }
+  },
+  "lookups": {
+    "point_lookup": {
+      "samples": 100,
+      "p50_ms": 1.921,
+      "p95_ms": 3.177,
+      "mean_ms": 2.074,
+      "min_ms": 1.204,
+      "max_ms": 3.755
+    },
+    "indexed_filtered_lookup": {
+      "samples": 100,
+      "p50_ms": 1.941,
+      "p95_ms": 3.461,
+      "mean_ms": 2.219,
+      "min_ms": 1.398,
+      "max_ms": 5.366
+    },
+    "indexed_properties": [
+      "Person.id (persistent unique)"
+    ]
+  },
+  "aggregations": {
+    "count_relationships": {
+      "samples": 100,
+      "p50_ms": 2.072,
+      "p95_ms": 3.638,
+      "mean_ms": 2.206,
+      "min_ms": 1.213,
+      "max_ms": 5.88
+    }
+  },
+  "mixed": [
+    {
+      "concurrency": 1,
+      "duration_s": 30,
+      "reads": 11837,
+      "writes": 2958,
+      "errors": 0,
+      "qps": 493.17
+    },
+    {
+      "concurrency": 10,
+      "duration_s": 30.02,
+      "reads": 18816,
+      "writes": 4701,
+      "errors": 0,
+      "qps": 783.38
+    },
+    {
+      "concurrency": 40,
+      "duration_s": 30.038,
+      "reads": 18279,
+      "writes": 4570,
+      "errors": 0,
+      "qps": 760.67
+    }
+  ],
+  "footprint": {
+    "stored_nodes": 19344,
+    "stored_relationships": 103689,
+    "memory_usage": "not observable from client"
+  },
+  "caveats": [
+    "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+    "Warm-up used; cold start not measured separately."
+  ]
+}

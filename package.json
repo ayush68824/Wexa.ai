@@ -1,0 +1,22 @@
+{
+  "name": "graph-db-cloud-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fair CognoDB vs graph DB cloud/local benchmark",
+  "type": "commonjs",
+  "scripts": {
+    "download": "node scripts/download-dataset.js",
+    "bench": "node bench/run.js",
+    "bench:local": "node bench/run.js --platforms neo4j,memgraph,falkordb,arangodb --skip-missing",
+    "table": "node scripts/render-table.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "arangojs": "^9.3.0",
+    "dotenv": "^16.4.7",
+    "falkordb": "^6.2.7",
+    "neo4j-driver": "^5.28.1"
+  }
+}

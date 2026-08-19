@@ -1,0 +1,114 @@
+{
+  "platform": "neo4j",
+  "instance_specs": {
+    "provider": "Neo4j 5 Community (Docker)",
+    "vCPU": "0.50 (docker limit)",
+    "RAM": "768 MB (docker), heap 384m — 256 MB was too small for this load",
+    "disk": "local volume (~1 GB class)",
+    "deployment": "docker-compose"
+  },
+  "dataset": {
+    "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+    "nodes": 7115,
+    "relationships": 103689
+  },
+  "load": {
+    "wall_clock_s": 72.583,
+    "nodes_per_s": 98.03,
+    "rels_per_s": 1428.56,
+    "method": "neo4j-driver UNWIND CREATE batches of 50; index before edges"
+  },
+  "traversals": {
+    "1_hop": {
+      "samples": 100,
+      "p50_ms": 3.985,
+      "p95_ms": 72.418,
+      "mean_ms": 10.248,
+      "min_ms": 2.093,
+      "max_ms": 81.717
+    },
+    "2_hop": {
+      "samples": 100,
+      "p50_ms": 4.082,
+      "p95_ms": 76.459,
+      "mean_ms": 13.826,
+      "min_ms": 2.303,
+      "max_ms": 90.194
+    },
+    "3_hop": {
+      "samples": 100,
+      "p50_ms": 5.589,
+      "p95_ms": 86.187,
+      "mean_ms": 43.977,
+      "min_ms": 2.461,
+      "max_ms": 1010.956
+    }
+  },
+  "lookups": {
+    "point_lookup": {
+      "samples": 100,
+      "p50_ms": 4.127,
+      "p95_ms": 62.26,
+      "mean_ms": 10.049,
+      "min_ms": 2.135,
+      "max_ms": 76.411
+    },
+    "indexed_filtered_lookup": {
+      "samples": 100,
+      "p50_ms": 4.581,
+      "p95_ms": 83.913,
+      "mean_ms": 17.965,
+      "min_ms": 2.716,
+      "max_ms": 112.872
+    },
+    "indexed_properties": [
+      "Person.id"
+    ]
+  },
+  "aggregations": {
+    "count_relationships": {
+      "samples": 100,
+      "p50_ms": 81.524,
+      "p95_ms": 97.921,
+      "mean_ms": 72.85,
+      "min_ms": 27.908,
+      "max_ms": 207.975
+    }
+  },
+  "mixed": [
+    {
+      "concurrency": 1,
+      "duration_s": 30.001,
+      "reads": 3120,
+      "writes": 779,
+      "errors": 0,
+      "qps": 129.96
+    },
+    {
+      "concurrency": 10,
+      "duration_s": 30.088,
+      "reads": 3151,
+      "writes": 789,
+      "errors": 0,
+      "qps": 130.95
+    },
+    {
+      "concurrency": 40,
+      "duration_s": 30.092,
+      "reads": 5166,
+      "writes": 1293,
+      "errors": 0,
+      "qps": 214.64
+    }
+  ],
+  "footprint": {
+    "stored_nodes": 9976,
+    "stored_relationships": 103689,
+    "memory_usage": "not observable from client"
+  },
+  "caveats": [
+    "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+    "Neo4j needed 768MB docker mem for this dataset; others stayed at 256MB.",
+    "Warm-up used; cold start not measured separately."
+  ]
+}

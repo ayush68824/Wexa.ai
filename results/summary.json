@@ -1,0 +1,578 @@
+{
+  "generated_at": "2026-08-19T19:49:52.544Z",
+  "host": "DESKTOP-3NV0PM9",
+  "runtime": "node v20.19.2",
+  "platforms": {
+    "cognodb": {
+      "platform": "cognodb",
+      "instance_specs": {
+        "provider": "CognoDB Cloud free (c0)",
+        "vCPU": "0.5 burstable",
+        "RAM": "256 MB",
+        "disk": "1 GB",
+        "deployment": "managed cloud"
+      },
+      "dataset": {
+        "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+        "nodes": 7115,
+        "relationships": 103689
+      },
+      "load": {
+        "wall_clock_s": 106.695,
+        "nodes_per_s": 66.69,
+        "rels_per_s": 971.83,
+        "method": "neo4j-driver UNWIND CREATE batches of 2000; index before edges"
+      },
+      "traversals": {
+        "1_hop": {
+          "samples": 100,
+          "p50_ms": 1345.178,
+          "p95_ms": 1690.688,
+          "mean_ms": 1390.8,
+          "min_ms": 1267.245,
+          "max_ms": 1951.465
+        },
+        "2_hop": {
+          "samples": 100,
+          "p50_ms": 1304.894,
+          "p95_ms": 1475.36,
+          "mean_ms": 1330.127,
+          "min_ms": 1263.424,
+          "max_ms": 1806.524
+        },
+        "3_hop": {
+          "samples": 100,
+          "p50_ms": 1339.255,
+          "p95_ms": 1816.877,
+          "mean_ms": 1487.882,
+          "min_ms": 1254.043,
+          "max_ms": 5502.685
+        }
+      },
+      "lookups": {
+        "point_lookup": {
+          "samples": 100,
+          "p50_ms": 1308.807,
+          "p95_ms": 1548.795,
+          "mean_ms": 1359.018,
+          "min_ms": 1257.328,
+          "max_ms": 2925.961
+        },
+        "indexed_filtered_lookup": {
+          "samples": 100,
+          "p50_ms": 1324.753,
+          "p95_ms": 1617.19,
+          "mean_ms": 1366.014,
+          "min_ms": 1266.803,
+          "max_ms": 2619.317
+        },
+        "indexed_properties": [
+          "Person.id"
+        ]
+      },
+      "aggregations": {
+        "count_relationships": {
+          "samples": 100,
+          "p50_ms": 1330.125,
+          "p95_ms": 1791.664,
+          "mean_ms": 1421.232,
+          "min_ms": 1258.303,
+          "max_ms": 4951.787
+        }
+      },
+      "mixed": [
+        {
+          "concurrency": 1,
+          "duration_s": 31.319,
+          "reads": 17,
+          "writes": 4,
+          "errors": 0,
+          "qps": 0.67
+        },
+        {
+          "concurrency": 10,
+          "duration_s": 31.131,
+          "reads": 177,
+          "writes": 44,
+          "errors": 0,
+          "qps": 7.1
+        },
+        {
+          "concurrency": 40,
+          "duration_s": 31.294,
+          "reads": 718,
+          "writes": 182,
+          "errors": 0,
+          "qps": 28.76
+        }
+      ],
+      "footprint": {
+        "stored_nodes": 7345,
+        "stored_relationships": 103689,
+        "memory_usage": "not observable from client"
+      },
+      "caveats": [
+        "CognoDB is remote free tier — numbers include network latency.",
+        "Warm-up used; cold start not measured separately."
+      ]
+    },
+    "neo4j": {
+      "platform": "neo4j",
+      "instance_specs": {
+        "provider": "Neo4j 5 Community (Docker)",
+        "vCPU": "0.50 (docker limit)",
+        "RAM": "768 MB (docker), heap 384m — 256 MB was too small for this load",
+        "disk": "local volume (~1 GB class)",
+        "deployment": "docker-compose"
+      },
+      "dataset": {
+        "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+        "nodes": 7115,
+        "relationships": 103689
+      },
+      "load": {
+        "wall_clock_s": 72.583,
+        "nodes_per_s": 98.03,
+        "rels_per_s": 1428.56,
+        "method": "neo4j-driver UNWIND CREATE batches of 50; index before edges"
+      },
+      "traversals": {
+        "1_hop": {
+          "samples": 100,
+          "p50_ms": 3.985,
+          "p95_ms": 72.418,
+          "mean_ms": 10.248,
+          "min_ms": 2.093,
+          "max_ms": 81.717
+        },
+        "2_hop": {
+          "samples": 100,
+          "p50_ms": 4.082,
+          "p95_ms": 76.459,
+          "mean_ms": 13.826,
+          "min_ms": 2.303,
+          "max_ms": 90.194
+        },
+        "3_hop": {
+          "samples": 100,
+          "p50_ms": 5.589,
+          "p95_ms": 86.187,
+          "mean_ms": 43.977,
+          "min_ms": 2.461,
+          "max_ms": 1010.956
+        }
+      },
+      "lookups": {
+        "point_lookup": {
+          "samples": 100,
+          "p50_ms": 4.127,
+          "p95_ms": 62.26,
+          "mean_ms": 10.049,
+          "min_ms": 2.135,
+          "max_ms": 76.411
+        },
+        "indexed_filtered_lookup": {
+          "samples": 100,
+          "p50_ms": 4.581,
+          "p95_ms": 83.913,
+          "mean_ms": 17.965,
+          "min_ms": 2.716,
+          "max_ms": 112.872
+        },
+        "indexed_properties": [
+          "Person.id"
+        ]
+      },
+      "aggregations": {
+        "count_relationships": {
+          "samples": 100,
+          "p50_ms": 81.524,
+          "p95_ms": 97.921,
+          "mean_ms": 72.85,
+          "min_ms": 27.908,
+          "max_ms": 207.975
+        }
+      },
+      "mixed": [
+        {
+          "concurrency": 1,
+          "duration_s": 30.001,
+          "reads": 3120,
+          "writes": 779,
+          "errors": 0,
+          "qps": 129.96
+        },
+        {
+          "concurrency": 10,
+          "duration_s": 30.088,
+          "reads": 3151,
+          "writes": 789,
+          "errors": 0,
+          "qps": 130.95
+        },
+        {
+          "concurrency": 40,
+          "duration_s": 30.092,
+          "reads": 5166,
+          "writes": 1293,
+          "errors": 0,
+          "qps": 214.64
+        }
+      ],
+      "footprint": {
+        "stored_nodes": 9976,
+        "stored_relationships": 103689,
+        "memory_usage": "not observable from client"
+      },
+      "caveats": [
+        "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+        "Neo4j needed 768MB docker mem for this dataset; others stayed at 256MB.",
+        "Warm-up used; cold start not measured separately."
+      ]
+    },
+    "memgraph": {
+      "platform": "memgraph",
+      "instance_specs": {
+        "provider": "Memgraph 2.21 (Docker)",
+        "vCPU": "0.50 (docker limit)",
+        "RAM": "256 MB (docker + --memory-limit=256)",
+        "disk": "local volume",
+        "deployment": "docker-compose"
+      },
+      "dataset": {
+        "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+        "nodes": 7115,
+        "relationships": 103689
+      },
+      "load": {
+        "wall_clock_s": 10.652,
+        "nodes_per_s": 667.93,
+        "rels_per_s": 9733.96,
+        "method": "neo4j-driver UNWIND CREATE batches of 2000; index before edges"
+      },
+      "traversals": {
+        "1_hop": {
+          "samples": 100,
+          "p50_ms": 1.435,
+          "p95_ms": 2.686,
+          "mean_ms": 1.575,
+          "min_ms": 0.787,
+          "max_ms": 3.031
+        },
+        "2_hop": {
+          "samples": 100,
+          "p50_ms": 2.021,
+          "p95_ms": 4.019,
+          "mean_ms": 2.256,
+          "min_ms": 1.034,
+          "max_ms": 7.643
+        },
+        "3_hop": {
+          "samples": 100,
+          "p50_ms": 2.791,
+          "p95_ms": 46.334,
+          "mean_ms": 8.684,
+          "min_ms": 0.985,
+          "max_ms": 73.761
+        }
+      },
+      "lookups": {
+        "point_lookup": {
+          "samples": 100,
+          "p50_ms": 1.898,
+          "p95_ms": 3.106,
+          "mean_ms": 2.177,
+          "min_ms": 1.079,
+          "max_ms": 19.001
+        },
+        "indexed_filtered_lookup": {
+          "samples": 100,
+          "p50_ms": 2.195,
+          "p95_ms": 3.916,
+          "mean_ms": 2.489,
+          "min_ms": 1.121,
+          "max_ms": 8.118
+        },
+        "indexed_properties": [
+          "Person.id"
+        ]
+      },
+      "aggregations": {
+        "count_relationships": {
+          "samples": 100,
+          "p50_ms": 66.809,
+          "p95_ms": 87.821,
+          "mean_ms": 51.908,
+          "min_ms": 19.663,
+          "max_ms": 178.576
+        }
+      },
+      "mixed": [
+        {
+          "concurrency": 1,
+          "duration_s": 30,
+          "reads": 15703,
+          "writes": 3924,
+          "errors": 0,
+          "qps": 654.23
+        },
+        {
+          "concurrency": 10,
+          "duration_s": 30.001,
+          "reads": 22778,
+          "writes": 5691,
+          "errors": 0,
+          "qps": 948.94
+        },
+        {
+          "concurrency": 40,
+          "duration_s": 30.002,
+          "reads": 30992,
+          "writes": 7751,
+          "errors": 0,
+          "qps": 1291.35
+        }
+      ],
+      "footprint": {
+        "stored_nodes": 24481,
+        "stored_relationships": 103689,
+        "memory_usage": "not observable from client"
+      },
+      "caveats": [
+        "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+        "Warm-up used; cold start not measured separately."
+      ]
+    },
+    "falkordb": {
+      "platform": "falkordb",
+      "instance_specs": {
+        "provider": "FalkorDB (Docker)",
+        "vCPU": "0.50 (docker limit)",
+        "RAM": "256 MB (docker limit)",
+        "disk": "local volume",
+        "deployment": "docker-compose"
+      },
+      "dataset": {
+        "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+        "nodes": 7115,
+        "relationships": 103689
+      },
+      "load": {
+        "wall_clock_s": 4.809,
+        "nodes_per_s": 1479.4,
+        "rels_per_s": 21559.72,
+        "method": "falkordb JS Cypher UNWIND CREATE batches of 2000"
+      },
+      "traversals": {
+        "1_hop": {
+          "samples": 100,
+          "p50_ms": 1.107,
+          "p95_ms": 2.43,
+          "mean_ms": 1.284,
+          "min_ms": 0.663,
+          "max_ms": 3.415
+        },
+        "2_hop": {
+          "samples": 100,
+          "p50_ms": 1.653,
+          "p95_ms": 3.124,
+          "mean_ms": 1.911,
+          "min_ms": 0.676,
+          "max_ms": 10.851
+        },
+        "3_hop": {
+          "samples": 100,
+          "p50_ms": 1.571,
+          "p95_ms": 2.9,
+          "mean_ms": 1.814,
+          "min_ms": 0.722,
+          "max_ms": 8.646
+        }
+      },
+      "lookups": {
+        "point_lookup": {
+          "samples": 100,
+          "p50_ms": 0.883,
+          "p95_ms": 2.07,
+          "mean_ms": 1.059,
+          "min_ms": 0.578,
+          "max_ms": 2.7
+        },
+        "indexed_filtered_lookup": {
+          "samples": 100,
+          "p50_ms": 0.916,
+          "p95_ms": 2.267,
+          "mean_ms": 1.139,
+          "min_ms": 0.645,
+          "max_ms": 2.503
+        },
+        "indexed_properties": [
+          "Person.id"
+        ]
+      },
+      "aggregations": {
+        "count_relationships": {
+          "samples": 100,
+          "p50_ms": 120.208,
+          "p95_ms": 218.168,
+          "mean_ms": 143.269,
+          "min_ms": 104.286,
+          "max_ms": 293.151
+        }
+      },
+      "mixed": [
+        {
+          "concurrency": 1,
+          "duration_s": 30,
+          "reads": 20978,
+          "writes": 5244,
+          "errors": 0,
+          "qps": 874.07
+        },
+        {
+          "concurrency": 10,
+          "duration_s": 30.051,
+          "reads": 27110,
+          "writes": 6778,
+          "errors": 0,
+          "qps": 1127.68
+        },
+        {
+          "concurrency": 40,
+          "duration_s": 30.01,
+          "reads": 29178,
+          "writes": 7294,
+          "errors": 0,
+          "qps": 1215.33
+        }
+      ],
+      "footprint": {
+        "stored_nodes": {
+          "count(n)": 26431
+        },
+        "stored_relationships": {
+          "count(r)": 103689
+        },
+        "memory_usage": "not observable from client"
+      },
+      "caveats": [
+        "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+        "Warm-up used; cold start not measured separately."
+      ]
+    },
+    "arangodb": {
+      "platform": "arangodb",
+      "instance_specs": {
+        "provider": "ArangoDB 3.12 (Docker)",
+        "vCPU": "0.50 (docker limit)",
+        "RAM": "256 MB (docker limit)",
+        "disk": "local volume",
+        "deployment": "docker-compose"
+      },
+      "dataset": {
+        "source": "SNAP wiki-Vote (https://snap.stanford.edu/data/wiki-Vote.html)",
+        "nodes": 7115,
+        "relationships": 103689
+      },
+      "load": {
+        "wall_clock_s": 4.288,
+        "nodes_per_s": 1659.13,
+        "rels_per_s": 24179.05,
+        "method": "arangojs saveAll batches of 2000 + named graph"
+      },
+      "traversals": {
+        "1_hop": {
+          "samples": 100,
+          "p50_ms": 2.768,
+          "p95_ms": 3.891,
+          "mean_ms": 2.71,
+          "min_ms": 1.504,
+          "max_ms": 5.12
+        },
+        "2_hop": {
+          "samples": 100,
+          "p50_ms": 2.414,
+          "p95_ms": 5.032,
+          "mean_ms": 3.095,
+          "min_ms": 1.553,
+          "max_ms": 33.559
+        },
+        "3_hop": {
+          "samples": 100,
+          "p50_ms": 3.303,
+          "p95_ms": 164.295,
+          "mean_ms": 48.352,
+          "min_ms": 1.353,
+          "max_ms": 1567.186
+        }
+      },
+      "lookups": {
+        "point_lookup": {
+          "samples": 100,
+          "p50_ms": 1.921,
+          "p95_ms": 3.177,
+          "mean_ms": 2.074,
+          "min_ms": 1.204,
+          "max_ms": 3.755
+        },
+        "indexed_filtered_lookup": {
+          "samples": 100,
+          "p50_ms": 1.941,
+          "p95_ms": 3.461,
+          "mean_ms": 2.219,
+          "min_ms": 1.398,
+          "max_ms": 5.366
+        },
+        "indexed_properties": [
+          "Person.id (persistent unique)"
+        ]
+      },
+      "aggregations": {
+        "count_relationships": {
+          "samples": 100,
+          "p50_ms": 2.072,
+          "p95_ms": 3.638,
+          "mean_ms": 2.206,
+          "min_ms": 1.213,
+          "max_ms": 5.88
+        }
+      },
+      "mixed": [
+        {
+          "concurrency": 1,
+          "duration_s": 30,
+          "reads": 11837,
+          "writes": 2958,
+          "errors": 0,
+          "qps": 493.17
+        },
+        {
+          "concurrency": 10,
+          "duration_s": 30.02,
+          "reads": 18816,
+          "writes": 4701,
+          "errors": 0,
+          "qps": 783.38
+        },
+        {
+          "concurrency": 40,
+          "duration_s": 30.038,
+          "reads": 18279,
+          "writes": 4570,
+          "errors": 0,
+          "qps": 760.67
+        }
+      ],
+      "footprint": {
+        "stored_nodes": 19344,
+        "stored_relationships": 103689,
+        "memory_usage": "not observable from client"
+      },
+      "caveats": [
+        "Docker limits set near CognoDB free tier (0.5 CPU / 256MB where possible).",
+        "Warm-up used; cold start not measured separately."
+      ]
+    }
+  },
+  "errors": {}
+}
